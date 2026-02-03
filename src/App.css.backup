@@ -1,0 +1,881 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Times New Roman', serif;
+  background-color: #f4f1e8; /* Parchment color */
+  min-height: 100vh;
+}
+
+/* App Header Animations */
+.app-header {
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+body.loaded .app-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.App {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f4f1e8, #e8dcc0);
+  position: relative;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid #d4af37;
+  padding-bottom: 20px;
+  background: linear-gradient(135deg, #fff8dc 0%, #fff9e6 100%);
+  border: 3px solid #d4af37;
+  border-radius: 8px;
+  margin: 20px;
+  padding: 30px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.app-header h1 {
+  font-size: 3em;
+  color: #8b4513; /* Saddle brown */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  margin: 0 0 10px 0;
+}
+
+.app-header p {
+  font-size: 1.2em;
+  color: #654321;
+  margin: 0;
+}
+
+main {
+  padding: 0 20px 40px 20px;
+}
+
+/* Filter Component Styling */
+.filter {
+  background: linear-gradient(135deg, #fff8dc 0%, #fff9e6 100%);
+  border: 2px solid #d4af37;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.filter h3 {
+  color: #8b4513;
+  font-size: 1.3em;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.filter label {
+  display: inline-block;
+  margin: 0 15px 10px 15px;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #654321;
+  font-size: 0.9em;
+}
+
+.filter label:hover {
+  background: rgba(212, 175, 55, 0.2);
+  transform: translateY(-2px);
+}
+
+.filter input[type="checkbox"] {
+  margin-right: 8px;
+  accent-color: #d4af37;
+}
+
+.filter input[type="checkbox"]:checked + span {
+  color: #8b4513;
+  font-weight: bold;
+}
+
+.recipe-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(1200px, 1fr));
+  gap: 40px;
+  justify-items: center;
+}
+
+/* Main Recipe Card Layout */
+.recipe-card {
+  background: #fff8dc; /* Cornsilk */
+  border: 3px solid #d4af37;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 200px 200px;
+  gap: 0;
+  min-height: 400px;
+  max-width: 1200px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+body.loaded .recipe-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger animation for recipe cards */
+body.loaded .recipe-card:nth-child(1) { transition-delay: 0.1s; }
+body.loaded .recipe-card:nth-child(2) { transition-delay: 0.2s; }
+body.loaded .recipe-card:nth-child(3) { transition-delay: 0.3s; }
+body.loaded .recipe-card:nth-child(4) { transition-delay: 0.4s; }
+body.loaded .recipe-card:nth-child(5) { transition-delay: 0.5s; }
+body.loaded .recipe-card:nth-child(6) { transition-delay: 0.6s; }
+body.loaded .recipe-card:nth-child(7) { transition-delay: 0.7s; }
+body.loaded .recipe-card:nth-child(8) { transition-delay: 0.8s; }
+body.loaded .recipe-card:nth-child(9) { transition-delay: 0.9s; }
+body.loaded .recipe-card:nth-child(10) { transition-delay: 1.0s; }
+
+/* Main Content Area */
+.recipe-content {
+  padding: 30px;
+  border-right: 2px solid #d4af37;
+  background: linear-gradient(135deg, #fff8dc 0%, #fff9e6 100%);
+}
+
+.recipe-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #d4af37;
+}
+
+.recipe-header h2 {
+  color: #8b4513;
+  font-size: 1.8em;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.serves {
+  color: #654321;
+  font-style: italic;
+  font-size: 1.1em;
+}
+
+.recipe-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recipe-image {
+  text-align: center;
+}
+
+.recipe-image img {
+  width: 100%;
+  max-width: 400px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 2px solid #d4af37;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.recipe-body {
+  text-align: center;
+}
+
+.recipe-description {
+  margin-top: 15px;
+}
+
+.recipe-description p {
+  color: #654321;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+/* Marginalia Styling */
+.marginalia {
+  padding: 20px;
+  background: linear-gradient(135deg, #f9f3e9 0%, #f0e6d2 100%);
+  border-left: 2px solid #d4af37;
+  position: relative;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.marginalia::-webkit-scrollbar {
+  width: 8px;
+}
+
+.marginalia::-webkit-scrollbar-track {
+  background: #f0e6d2;
+}
+
+.marginalia::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 4px;
+}
+
+.marginalia::-webkit-scrollbar-thumb:hover {
+  background: #b8941f;
+}
+
+.marginalia-title {
+  color: #8b4513;
+  font-size: 1.3em;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-align: center;
+  position: relative;
+}
+
+.marginalia-title::before {
+  content: "❦";
+  display: block;
+  font-size: 1.5em;
+  margin-bottom: 5px;
+  color: #d4af37;
+}
+
+.marginalia-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.marginalia-item {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border-left: 3px solid #d4af37;
+  border-radius: 0 4px 4px 0;
+  color: #654321;
+  font-size: 0.9em;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.marginalia-item::before {
+  content: "✦";
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  color: #d4af37;
+  font-size: 0.8em;
+}
+
+.marginalia-item:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(3px);
+  border-left-color: #8b4513;
+}
+
+.marginalia::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(212, 175, 55, 0.1) 10px,
+    transparent 10px
+  );
+  pointer-events: none;
+}
+
+.ingredients-marginalia {
+  border-right: 1px solid #d4af37;
+}
+
+.instructions-marginalia {
+  border-left: 1px solid #d4af37;
+}
+
+.marginalia-title {
+  color: #8b4513;
+  font-size: 1.3em;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.marginalia-title::before {
+  content: "❦";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2em;
+  color: #d4af37;
+}
+
+.marginalia-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.marginalia-item {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 4px;
+  border-left: 3px solid #d4af37;
+  font-size: 0.9em;
+  line-height: 1.4;
+  color: #654321;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.marginalia-item:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(5px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.marginalia-item::before {
+  content: "•";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #d4af37;
+  font-weight: bold;
+}
+
+/* Decorative elements */
+.marginalia::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #d4af37 0%, transparent 70%);
+  opacity: 0.3;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .recipe-list {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .recipe-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    max-width: 800px;
+  }
+  
+  .recipe-card .marginalia {
+    border-left: none;
+    border-right: none;
+    border-top: 2px solid #d4af37;
+    border-bottom: 2px solid #d4af37;
+  }
+  
+  .recipe-card .ingredients-marginalia {
+    order: 2;
+  }
+  
+  .recipe-card .instructions-marginalia {
+    order: 3;
+  }
+  
+  .recipe-content {
+    border-right: none;
+    border-bottom: 2px solid #d4af37;
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    margin: 10px;
+    padding: 20px;
+  }
+  
+  .app-header h1 {
+    font-size: 2em;
+  }
+  
+  .app-header p {
+    font-size: 1em;
+  }
+  
+  main {
+    padding: 0 10px 20px 10px;
+  }
+  
+  .recipe-card {
+    padding: 10px;
+    border-radius: 6px;
+  }
+  
+  .recipe-content {
+    padding: 20px;
+  }
+  
+  .recipe-card .marginalia {
+    padding: 15px;
+    max-height: 300px;
+  }
+  
+  .recipe-image img {
+    height: 180px;
+  }
+}
+
+/* Special styling for Philosopher's Stone recipe */
+.recipe-card[data-recipe-id="69"] {
+  background: linear-gradient(135deg, #fff8dc 0%, #f9f3e9 50%, #fff9e6 100%);
+}
+
+.recipe-card[data-recipe-id="69"] .marginalia-title::before {
+  content: "⚗";
+}
+
+.recipe-card[data-recipe-id="69"] .marginalia-item {
+  border-left-color: #8b4513;
+}
+
+.recipe-card[data-recipe-id="69"] .marginalia-item::before {
+  color: #8b4513;
+}
+
+/* Educational View Styling */
+.educational-view {
+  background: #fff8dc;
+  border: 3px solid #d4af37;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 250px 250px;
+  gap: 0;
+  min-height: 600px;
+  margin: 40px 0;
+}
+
+.educational-content {
+  padding: 30px;
+  border-right: 2px solid #d4af37;
+  background: linear-gradient(135deg, #fff8dc 0%, #fff9e6 100%);
+}
+
+.educational-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d4af37;
+}
+
+.educational-header h1 {
+  color: #8b4513;
+  font-size: 2.2em;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.educational-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.educational-body {
+  text-align: left;
+}
+
+.educational-text {
+  line-height: 1.8;
+  color: #654321;
+  font-size: 1.1em;
+}
+
+.educational-paragraph {
+  margin-bottom: 20px;
+  text-indent: 2em;
+  text-align: justify;
+}
+
+/* Story View Styling */
+.story-view {
+  background: #fff8dc;
+  border: 3px solid #d4af37;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 250px 250px;
+  gap: 0;
+  min-height: 600px;
+  margin: 40px 0;
+}
+
+.story-content {
+  padding: 30px;
+  border-right: 2px solid #d4af37;
+  background: linear-gradient(135deg, #fff8dc 0%, #fff9e6 100%);
+}
+
+.story-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d4af37;
+}
+
+.story-title {
+  color: #8b4513;
+  font-size: 2.2em;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.story-moral {
+  background: rgba(212, 175, 55, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #d4af37;
+}
+
+.moral-title {
+  color: #8b4513;
+  font-size: 1.3em;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.moral-text {
+  color: #654321;
+  font-style: italic;
+  font-size: 1.1em;
+  text-align: center;
+  margin: 0;
+}
+
+.story-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.story-body {
+  text-align: left;
+}
+
+.story-text {
+  line-height: 1.8;
+  color: #654321;
+  font-size: 1.1em;
+}
+
+.story-paragraph {
+  margin-bottom: 20px;
+  text-indent: 2em;
+  text-align: justify;
+}
+
+/* Responsive Design for Educational and Story Views */
+@media (max-width: 1200px) {
+  .educational-view,
+  .story-view {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  
+  .educational-view .marginalia,
+  .story-view .marginalia {
+    border-left: none;
+    border-right: none;
+    border-top: 2px solid #d4af37;
+    border-bottom: 2px solid #d4af37;
+  }
+  
+  .educational-view .ingredients-marginalia,
+  .story-view .ingredients-marginalia {
+    order: 2;
+  }
+  
+  .educational-view .instructions-marginalia,
+  .story-view .instructions-marginalia {
+    order: 3;
+  }
+  
+  .educational-content,
+  .story-content {
+    border-right: none;
+    border-bottom: 2px solid #d4af37;
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .educational-view,
+  .story-view {
+    padding: 15px;
+  }
+  
+  .educational-content,
+  .story-content {
+    padding: 20px;
+  }
+  
+  .educational-view .marginalia,
+  .story-view .marginalia {
+    padding: 15px;
+  }
+  
+  .educational-header h1,
+  .story-title {
+    font-size: 1.8em;
+  }
+  
+  .educational-paragraph,
+  .story-paragraph {
+    font-size: 1em;
+  }
+}
+
+/* Philosopher's Stone View Styling */
+.philosopher-stone-view {
+  background: linear-gradient(135deg, #fff8dc 0%, #f9f3e9 50%, #fff9e6 100%);
+  border: 3px solid #d4af37;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 250px 250px;
+  gap: 0;
+  min-height: 700px;
+  margin: 40px 0;
+}
+
+.philosopher-content {
+  padding: 30px;
+  border-right: 2px solid #d4af37;
+  background: linear-gradient(135deg, #fff8dc 0%, #fff9e6 100%);
+}
+
+.philosopher-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d4af37;
+}
+
+.philosopher-header h1 {
+  color: #8b4513;
+  font-size: 2.2em;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.philosopher-subtitle p {
+  color: #654321;
+  font-style: italic;
+  font-size: 1.2em;
+  margin: 0;
+}
+
+.philosopher-main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.philosopher-image {
+  text-align: center;
+}
+
+.philosopher-image img {
+  width: 100%;
+  max-width: 400px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 3px solid #d4af37;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.image-caption {
+  margin-top: 10px;
+}
+
+.image-caption p {
+  color: #654321;
+  font-style: italic;
+  font-size: 0.9em;
+  margin: 0;
+}
+
+.philosopher-body {
+  text-align: left;
+}
+
+.philosopher-intro {
+  margin-bottom: 30px;
+}
+
+.philosopher-intro h2 {
+  color: #8b4513;
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.philosopher-intro p {
+  color: #654321;
+  font-size: 1.1em;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.philosopher-principles h3 {
+  color: #8b4513;
+  font-size: 1.6em;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.principle {
+  background: rgba(212, 175, 55, 0.1);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #d4af37;
+  text-align: center;
+  position: relative;
+}
+
+.principle-number {
+  display: block;
+  width: 30px;
+  height: 30px;
+  background: #d4af37;
+  color: #fff;
+  border-radius: 50%;
+  line-height: 30px;
+  font-weight: bold;
+  margin: 0 auto 10px;
+  font-size: 1.2em;
+}
+
+.principle h4 {
+  color: #8b4513;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+.principle p {
+  color: #654321;
+  font-size: 0.9em;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Special marginalia styling for Philosopher's Stone */
+.philosopher-stone-view .marginalia-title::before {
+  content: "⚗";
+  font-size: 1.5em;
+}
+
+.philosopher-stone-view .marginalia-item {
+  border-left-color: #8b4513;
+  background: rgba(249, 243, 233, 0.8);
+}
+
+.philosopher-stone-view .marginalia-item::before {
+  color: #8b4513;
+}
+
+.philosopher-stone-view .marginalia-item:hover {
+  background: rgba(249, 243, 233, 0.95);
+  transform: translateX(5px);
+  border-left-color: #d4af37;
+}
+
+/* Responsive Design for Philosopher's Stone View */
+@media (max-width: 1200px) {
+  .philosopher-stone-view {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  
+  .philosopher-stone-view .marginalia {
+    border-left: none;
+    border-right: none;
+    border-top: 2px solid #d4af37;
+    border-bottom: 2px solid #d4af37;
+  }
+  
+  .philosopher-stone-view .ingredients-marginalia {
+    order: 2;
+  }
+  
+  .philosopher-stone-view .instructions-marginalia {
+    order: 3;
+  }
+  
+  .philosopher-content {
+    border-right: none;
+    border-bottom: 2px solid #d4af37;
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .philosopher-stone-view {
+    padding: 15px;
+  }
+  
+  .philosopher-content {
+    padding: 20px;
+  }
+  
+  .philosopher-stone-view .marginalia {
+    padding: 15px;
+  }
+  
+  .philosopher-header h1 {
+    font-size: 1.8em;
+  }
+  
+  .philosopher-image img {
+    height: 200px;
+  }
+  
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+}
